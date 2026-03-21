@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Space+Mono', monospace;
+            background-color: #09090b;
+            color: #e4e4e7;
+        }
+
+        .sidebar-item {
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 2px solid transparent;
+        }
+
+        .sidebar-item.active {
+            border-left: 2px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .input-field {
+            background-color: #0f101a;
+            border: 1px solid #1e1e2e;
+            border-radius: 8px;
+            padding: 12px 16px;
+            width: 100%;
+            outline: none;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #27272a;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px; width: 18px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: #ffffff; }
+        input:checked + .slider:before { transform: translateX(20px); background-color: #000; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden">
+
+    <aside class="w-64 border-r border-gray-800 flex flex-col p-6 space-y-8 bg-[#0d0e17]">
+        <a href="main.html" class="flex items-center space-x-2 text-xs text-gray-500 mb-4 cursor-pointer hover:text-white transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Back to App</span>
+        </a>
+
+        <nav class="space-y-6">
+            <div>
+                <p class="text-[10px] uppercase tracking-widest text-gray-600 mb-3">Account</p>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li onclick="showSection('profile')" id="nav-profile" class="sidebar-item active pl-4 py-1">Profile</li>
+                    <li onclick="showSection('password')" id="nav-password" class="sidebar-item pl-4 py-1">Change Password</li>
+                    <li onclick="showSection('logout')" id="nav-logout" class="sidebar-item pl-4 py-1">Log Out</li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="text-[10px] uppercase tracking-widest text-gray-600 mb-3">Appearance</p>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li onclick="showSection('customization')" id="nav-customization" class="sidebar-item pl-4 py-1">Customization</li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="text-[10px] uppercase tracking-widest text-gray-600 mb-3">Team</p>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li onclick="showSection('teams')" id="nav-teams" class="sidebar-item pl-4 py-1">My Teams</li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="text-[10px] uppercase tracking-widest text-gray-600 mb-3">Notifications</p>
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li onclick="showSection('preferences')" id="nav-preferences" class="sidebar-item pl-4 py-1">Preferences</li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-12 bg-[#09090b]">
+        <div class="max-w-2xl">
+            
+            <section id="section-profile" class="content-section">
+                <h1 class="text-2xl font-bold mb-8">Profile</h1>
+                <div class="flex items-center space-x-6 mb-10">
+                    <div class="w-20 h-20 rounded-full bg-[#18181b] flex items-center justify-center text-xl text-gray-500 border border-gray-800">U</div>
+                    <div class="flex flex-col space-y-2">
+                        <button class="bg-white text-black px-4 py-2 rounded-lg text-sm font-bold hover:bg-gray-200 transition">Upload Photo</button>
+                        <button class="text-xs text-gray-500 hover:text-white">Remove Photo</button>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-2 uppercase">Display Name</label>
+                        <input type="text" class="input-field" placeholder="Enter display name">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-2 uppercase">Email</label>
+                        <div class="relative">
+                            <input type="email" class="input-field pr-20" placeholder="Enter email">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-green-500">Verified ✓</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold mt-4">Save Changes</button>
+                    <button class="text-xs text-red-500 mt-6 block">Delete Account</button>
+                </div>
+            </section>
+
+            <section id="section-password" class="content-section hidden">
+                <h1 class="text-2xl font-bold mb-8">Change Password</h1>
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-2 uppercase">Current Password</label>
+                        <div class="relative">
+                            <input type="password" class="input-field" placeholder="Current Password">
+                            <i data-lucide="eye" class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 cursor-pointer"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-2 uppercase">New Password</label>
+                        <div class="relative">
+                            <input type="password" class="input-field" placeholder="New Password">
+                            <i data-lucide="eye" class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 cursor-pointer"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-gray-500 mb-2 uppercase">Confirm New Password</label>
+                        <div class="relative">
+                            <input type="password" class="input-field" placeholder="Confirm New Password">
+                            <i data-lucide="eye" class="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 cursor-pointer"></i>
+                        </div>
+                    </div>
+                    <button class="w-full bg-white text-black py-3 rounded-lg font-bold mt-4">Save New Password</button>
+                    <p class="text-[10px] text-gray-600 mt-4 text-center">Make sure your new password is at least 8 characters long.</p>
+                </div>
+            </section>
+
+            <section id="section-logout" class="content-section hidden h-full flex flex-col items-center justify-center pt-20">
+                <div class="text-center">
+                    <i data-lucide="door-open" class="w-12 h-12 mx-auto mb-6 text-gray-400"></i>
+                    <h2 class="text-xl font-bold mb-2">Are you sure you want to log out?</h2>
+                    <p class="text-xs text-gray-500 mb-10">Your settings and data will be saved.</p>
+                    <div class="flex space-x-4 justify-center">
+                        <button class="bg-white text-black px-10 py-3 rounded-lg font-bold text-sm">Yes, Log Out</button>
+                        <button class="border border-gray-800 text-white px-10 py-3 rounded-lg font-bold text-sm hover:bg-white/5 transition">Cancel</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-customization" class="content-section hidden">
+                <h1 class="text-2xl font-bold mb-8">Customization</h1>
+                
+                <div class="mb-10">
+                    <label class="block text-[10px] text-gray-500 mb-4 uppercase">Theme</label>
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-[#0f101a] border-2 border-white rounded-xl p-4 flex flex-col items-center cursor-pointer">
+                            <i data-lucide="moon" class="w-5 h-5 mb-2"></i>
+                            <span class="text-[10px]">Dark</span>
+                        </div>
+                        <div class="bg-[#0f101a] border border-gray-800 rounded-xl p-4 flex flex-col items-center cursor-pointer opacity-50">
+                            <i data-lucide="sun" class="w-5 h-5 mb-2"></i>
+                            <span class="text-[10px]">Light</span>
+                        </div>
+                        <div class="bg-[#0f101a] border border-gray-800 rounded-xl p-4 flex flex-col items-center cursor-pointer opacity-50">
+                            <i data-lucide="monitor" class="w-5 h-5 mb-2"></i>
+                            <span class="text-[10px]">System</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <label class="block text-[10px] text-gray-500 mb-4 uppercase">Accent Color</label>
+                    <p class="text-[10px] text-gray-600 mb-4">Applied to indicator bars, score rings, buttons, tube fills, and active states.</p>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <div class="w-6 h-6 rounded-full bg-white border-2 border-blue-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-blue-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-emerald-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-red-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-orange-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-purple-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-pink-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-cyan-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-slate-500"></div>
+                        <div class="w-6 h-6 rounded-full bg-orange-600"></div>
+                    </div>
+                    <div class="h-32 w-full rounded-lg bg-gradient-to-r from-red-900 via-yellow-600 to-blue-900 border border-gray-800"></div>
+                </div>
+
+                <div class="bg-[#0f101a] border border-gray-800 rounded-xl p-6 mb-8">
+                    <p class="text-[10px] text-gray-600 mb-4">Live Preview</p>
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="w-6 h-6 rounded bg-gray-800 text-[8px] flex items-center justify-center">M1</div>
+                        <span class="text-xs">Member 1</span>
+                    </div>
+                    <div class="w-full bg-gray-900 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-white h-full w-3/4"></div>
+                    </div>
+                    <p class="text-right text-[10px] text-gray-600 mt-1">75%</p>
+                </div>
+
+                <div class="flex items-center space-x-2 text-gray-500 cursor-pointer hover:text-white transition mb-6">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="text-xs">Reset to Default</span>
+                </div>
+
+                <div class="bg-[#0d0e17] border border-gray-900 p-4 rounded-lg flex items-center space-x-3 opacity-60">
+                    <i data-lucide="lock" class="w-4 h-4 text-gray-600"></i>
+                    <p class="text-[10px] text-gray-500">Your customization is saved automatically and restored on any device.</p>
+                </div>
+            </section>
+
+            <section id="section-teams" class="content-section hidden">
+                <h1 class="text-2xl font-bold mb-8">My Teams</h1>
+                <div class="border-2 border-dashed border-gray-800 rounded-2xl p-20 flex flex-col items-center justify-center text-center">
+                    <i data-lucide="users" class="w-10 h-10 text-gray-700 mb-4"></i>
+                    <p class="text-gray-500">No teams joined yet.</p>
+                </div>
+            </section>
+
+            <section id="section-preferences" class="content-section hidden">
+                <h1 class="text-2xl font-bold mb-10">Notification Preferences</h1>
+                
+                <div class="space-y-8">
+                    <div class="flex items-center justify-between border-b border-gray-900 pb-6">
+                        <div>
+                            <h3 class="text-sm font-bold mb-1">Performance Alerts</h3>
+                            <p class="text-[10px] text-gray-600">Get notified when your contribution score changes significantly.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-gray-900 pb-6">
+                        <div>
+                            <h3 class="text-sm font-bold mb-1">Weekly Summary</h3>
+                            <p class="text-[10px] text-gray-600">Receive a weekly summary of your team's overall performance.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-gray-900 pb-6">
+                        <div>
+                            <h3 class="text-sm font-bold mb-1">Message Mentions</h3>
+                            <p class="text-[10px] text-gray-600">Get notified when someone mentions you in the team chat.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between border-b border-gray-900 pb-6">
+                        <div>
+                            <h3 class="text-sm font-bold mb-1">Team Updates</h3>
+                            <p class="text-[10px] text-gray-600">Get notified when members join or leave your team.</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-gray-700 mt-10">Notification settings are saved automatically.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Lucide Icons initialization
+        lucide.createIcons();
+
+        // Simple routing logic
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            // Remove active class from all nav items
+            document.querySelectorAll('.sidebar-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+            
+            // Set active nav item
+            document.getElementById('nav-' + sectionId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
